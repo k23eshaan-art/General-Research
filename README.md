@@ -47,12 +47,28 @@ Each research note develops a claim, works through a small example and ends with
 | [11 · Predicting the size of an error](models/11-variance.md) | Compare variance forecasts and check coverage on difficult days. |
 | [12 · What does a 70% forecast promise?](models/12-probabilities.md) | Score probabilities, examine calibration and choose a decision rule. |
 
+## Three experiments you can verify offline
+
+| Research note | What you can check |
+| --- | --- |
+| [13 · How far apart could two clocks be?](data/13-clock-bounds.md) | Bound the offset without assuming symmetric network delays. |
+| [14 · When the nearest timestamp steals the next match](algorithms/14-match-event-logs.md) | Compare greedy matching with an exact solution on 7,056 pairs of logs. |
+| [15 · Seven jobs, three memory slots](algorithms/15-memory-and-order.md) | Prove a memory lower bound and count every schedule that attains it. |
+
+Run [the example checker](projects/verify_examples.py) from the repository root with Python 3.10 or newer.
+
+```sh
+python projects/verify_examples.py
+```
+
+The checker needs only the standard library. It uses invented examples, reads no external data and checks the published counts. The three notes and their checker were prepared with AI assistance.
+
 ## Independent project
 
 [**The queue forecast challenge**](projects/queue-audit.md) gives you twenty daily observations, three competing forecasts and a rule for selecting a winner. Produce a one-page study and compare your calculations with the [worked solution](projects/queue-solution.md).
 
 ## Evidence and scope
 
-The field study reports aggregate findings from earlier research. The lessons and project supply separate teaching examples. Where a lesson refers to an audit result, it identifies that result in the text. The collection contains prose, equations and numerical tables. Readers can develop their own implementations from the problem definitions and checks.
+The field study reports aggregate findings from earlier research. The lessons and project supply separate teaching examples. Where a lesson refers to an audit result, it identifies that result in the text. The collection includes worked examples, numerical tables and a small reference implementation for lessons 13–15.
 
 [Repository license](LICENSE)

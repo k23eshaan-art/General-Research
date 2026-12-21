@@ -1,12 +1,26 @@
-# General Research
+# Algorithms, event data and statistical forecasting
 
-**Eshaan Kumar** · Data analysis, algorithms and machine learning
+**Eshaan Kumar** · [Quantitative research](https://github.com/k23eshaan-art/quant-research) · [PlainForth compiler](https://github.com/k23eshaan-art/PLAINFORTH-v2.0) · [Research portfolio](https://k23eshaan-art.github.io/quant-research/)
 
-A factory reports that a fault has nearly disappeared. Output has hardly moved. The monitoring system has quietly learned to treat the fault as normal.
+I use small, checkable examples to study how systems handle incomplete information and limited resources. The collection has **15 lessons**, a market-data field study and a forecasting challenge.
 
-How would you catch that? Start with [two factories and a moving baseline](data/02-moving-reference.md). A few lines of arithmetic separate a real recovery from a change in the model. The same distinction turned out to matter in a study of currency prices.
+## Three results you can verify offline
 
-## Featured study
+| Problem | Method | Result |
+| --- | --- | --- |
+| [Match two event logs](algorithms/14-match-event-logs.md) | Dynamic programming checked against exhaustive assignment | Nearest-timestamp matching lost valid pairs in 728 of 7,056 synthetic cases. |
+| [Schedule seven jobs](algorithms/15-memory-and-order.md) | Enumerate all 5,040 permutations and track live values | Of 80 valid schedules, 32 attain the minimum of three slots. |
+| [Bound the clock offset](data/13-clock-bounds.md) | Intersect timing intervals without assuming equal network delays | Three probes constrain the offset to 5–7 ms. A fourth exposes inconsistent assumptions. |
+
+Run the [reference checker](projects/verify_examples.py) from the repository root with Python 3.10 or newer. It uses only the standard library and invented inputs.
+
+```sh
+python projects/verify_examples.py
+```
+
+The checker prints the clock interval, the matching counts and the peak-slot distribution. It checks each optimum against a separate enumeration for the two-log experiment. The three lessons and checker were prepared with AI assistance.
+
+## From examples to market data
 
 ### [Did the spread really converge?](study.md)
 
@@ -46,22 +60,6 @@ Each research note develops a claim, works through a small example and ends with
 | [10 · Inferring a hidden state in real time](models/10-hidden-states.md) | Update probabilities by hand and test whether a state helps a forecast. |
 | [11 · Predicting the size of an error](models/11-variance.md) | Compare variance forecasts and check coverage on difficult days. |
 | [12 · What does a 70% forecast promise?](models/12-probabilities.md) | Score probabilities, examine calibration and choose a decision rule. |
-
-## Three experiments you can verify offline
-
-| Research note | What you can check |
-| --- | --- |
-| [13 · How far apart could two clocks be?](data/13-clock-bounds.md) | Bound the offset without assuming symmetric network delays. |
-| [14 · When the nearest timestamp steals the next match](algorithms/14-match-event-logs.md) | Compare greedy matching with an exact solution on 7,056 pairs of logs. |
-| [15 · Seven jobs, three memory slots](algorithms/15-memory-and-order.md) | Prove a memory lower bound and count every schedule that attains it. |
-
-Run [the example checker](projects/verify_examples.py) from the repository root with Python 3.10 or newer.
-
-```sh
-python projects/verify_examples.py
-```
-
-The checker needs only the standard library. It uses invented examples, reads no external data and checks the published counts. The three notes and their checker were prepared with AI assistance.
 
 ## Independent project
 
